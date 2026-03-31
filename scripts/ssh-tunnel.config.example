@@ -1,0 +1,12 @@
+# Paste into ~/.ssh/config on your PC (adjust Host, HostName, User).
+# Then: ssh -N gitea-tunnel
+# Browse: http://127.0.0.1:3000
+#
+# Requires Gitea HTTP bound to 127.0.0.1:3000 on the NAS (see config/app.ini.example).
+
+Host gitea-tunnel
+  HostName 192.168.1.50
+  User your_nas_ssh_user
+  LocalForward 3000 127.0.0.1:3000
+  # Optional: Gitea built-in SSH on loopback
+  # LocalForward 2222 127.0.0.1:2222

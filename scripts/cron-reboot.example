@@ -1,0 +1,4 @@
+# Example cron entry for @reboot (crontab -e on the NAS).
+# Adjust paths to match your share and log location.
+
+@reboot /bin/sh /shares/Volume_1/gitea/gitea-start.sh >> /shares/Volume_1/gitea/logs/boot.log 2>&1

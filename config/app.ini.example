@@ -1,0 +1,64 @@
+# Gitea configuration example for My Cloud OS 5 (SQLite, no Docker).
+# After first install, live config is usually at:
+#   $GITEA_WORK_DIR/custom/conf/app.ini
+#
+# Copy relevant sections there, or let the web installer create the file,
+# then edit DOMAIN and ROOT_URL to match how you open the UI.
+
+APP_NAME = Gitea
+RUN_USER = git
+RUN_MODE = prod
+
+[repository]
+ROOT = /shares/Volume_1/gitea/data/gitea-repositories
+
+[repository.upload]
+ENABLED = true
+
+[server]
+# --- Pick ONE access style and set DOMAIN + ROOT_URL consistently ---
+
+# LAN access (example):
+# DOMAIN = 192.168.1.50
+# ROOT_URL = http://192.168.1.50:3000/
+# HTTP_ADDR = 0.0.0.0
+# HTTP_PORT = 3000
+
+# Loopback + SSH tunnel from your PC (example):
+DOMAIN = 127.0.0.1
+ROOT_URL = http://127.0.0.1:3000/
+HTTP_ADDR = 127.0.0.1
+HTTP_PORT = 3000
+
+# Disable built-in SSH if you only use HTTPS + personal access tokens
+DISABLE_SSH = true
+
+# If you enable built-in SSH, set SSH_DOMAIN/SSH_PORT and listen bind; match clone URLs.
+# DISABLE_SSH = false
+# SSH_DOMAIN = 127.0.0.1
+# SSH_PORT = 2222
+# SSH_LISTEN_HOST = 127.0.0.1
+
+[database]
+DB_TYPE = sqlite3
+PATH = /shares/Volume_1/gitea/data/gitea.db
+LOG_SQL = false
+
+[session]
+PROVIDER = file
+
+[log]
+MODE = file
+LEVEL = Info
+ROOT_PATH = /shares/Volume_1/gitea/data/log
+
+[security]
+INSTALL_LOCK = true
+# Generate a secret: openssl rand -hex 32
+SECRET_KEY = CHANGE_ME_SECRET_KEY
+
+[service]
+DISABLE_REGISTRATION = true
+
+[oauth2]
+JWT_SECRET = CHANGE_ME_JWT_SECRET
